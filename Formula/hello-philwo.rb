@@ -1,8 +1,8 @@
 # Example formula for philwo's Homebrew tap.
 #
 # The source lives in packages/hello-philwo and is published as a tarball on a
-# GitHub release by bin/release.sh, which also fills in the url, version, and
-# sha256 below. To start a new package, run bin/new-formula.sh <name>.
+# GitHub release by bin/release.sh, which also fills in the url and sha256 below.
+# To start a new package, run bin/new-formula.sh <name>.
 class HelloPhilwo < Formula
   desc "Example package for philwo's Homebrew tap"
   homepage "https://github.com/philwo/homebrew-tap"
