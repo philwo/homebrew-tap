@@ -4,8 +4,8 @@
 # Usage: bin/release.sh <name> <version>
 #
 # It tars packages/<name>, uploads it to a release tagged <name>-<version> in
-# philwo/homebrew-tap, and rewrites Formula/<name>.rb with the new url, version,
-# and sha256. After it runs, commit the formula change and push.
+# philwo/homebrew-tap, and rewrites the url and sha256 in Formula/<name>.rb (the
+# version is scanned from the url). After it runs, commit the formula and push.
 
 set -euo pipefail
 
@@ -51,7 +51,6 @@ formula="${REPO_ROOT}/Formula/${name}.rb"
 if [[ -f "${formula}" ]]; then
 	sed -i -E \
 		-e "s#^([[:space:]]*url ).*#\1\"${url}\"#" \
-		-e "s#^([[:space:]]*version ).*#\1\"${version}\"#" \
 		-e "s#^([[:space:]]*sha256 ).*#\1\"${sha}\"#" \
 		"${formula}"
 	echo ">> Updated ${formula#"${REPO_ROOT}/"}"

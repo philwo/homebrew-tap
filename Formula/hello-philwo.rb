@@ -7,7 +7,6 @@ class HelloPhilwo < Formula
   desc "Example package for philwo's Homebrew tap"
   homepage "https://github.com/philwo/homebrew-tap"
   url "https://github.com/philwo/homebrew-tap/releases/download/hello-philwo-1.0.0/hello-philwo-1.0.0.tar.gz"
-  version "1.0.0"
   sha256 "257a4d725a65137fdccca9010b2cf840dcb6de3fd87d15074657186efaf9614a"
   license "MIT"
 
@@ -16,6 +15,6 @@ class HelloPhilwo < Formula
   end
 
   test do
-    assert_match "Hello from philwo's Homebrew tap!", shell_output("#{bin}/hello-philwo")
+    assert_match "Hello from philwo's Homebrew tap!", shell_output(bin/"hello-philwo")
   end
 end
