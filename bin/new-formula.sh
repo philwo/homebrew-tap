@@ -1,10 +1,15 @@
 #!/bin/bash
-# Scaffold a new formula from the hello-philwo example.
+# Scaffold a new package from the hello-philwo example.
 #
 # Usage: bin/new-formula.sh <name>
 #
-# Creates Formula/<name>.rb with the class name derived from <name>
-# (e.g. my-tool -> class MyTool). Edit the new file to point at your source.
+# Creates:
+#   Formula/<name>.rb        from the example, with the class name derived from
+#                            <name> (e.g. my-tool -> class MyTool)
+#   packages/<name>/<name>   a placeholder script to replace with your source
+#
+# Then edit both, and run bin/release.sh <name> <version> to publish and fill in
+# the formula's url/version/sha256.
 
 set -euo pipefail
 
@@ -17,9 +22,10 @@ name="$1"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 template="${REPO_ROOT}/Formula/hello-philwo.rb"
 dest="${REPO_ROOT}/Formula/${name}.rb"
+srcdir="${REPO_ROOT}/packages/${name}"
 
-if [[ -e "${dest}" ]]; then
-	echo "Formula already exists: ${dest}" >&2
+if [[ -e "${dest}" || -e "${srcdir}" ]]; then
+	echo "Already exists: ${dest} or ${srcdir}" >&2
 	exit 1
 fi
 
@@ -35,5 +41,13 @@ sed \
 	-e "s/hello-philwo/${name}/g" \
 	"${template}" > "${dest}"
 
-echo "Created ${dest} (class ${class_name})."
-echo "Edit it, then: git add Formula/${name}.rb && git commit && git push"
+mkdir -p "${srcdir}"
+cat > "${srcdir}/${name}" <<EOF
+#!/bin/bash
+echo "Hello from ${name}!"
+EOF
+chmod 755 "${srcdir}/${name}"
+
+echo "Created ${dest} (class ${class_name})"
+echo "Created ${srcdir}/${name}"
+echo "Edit them, then: bin/release.sh ${name} <version>"

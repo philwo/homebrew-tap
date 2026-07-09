@@ -1,21 +1,18 @@
-# Example formula for philwo's personal Homebrew tap.
+# Example formula for philwo's Homebrew tap.
 #
-# It is self-contained: it downloads nothing and generates a small script at
-# install time. Copy it with bin/new-formula.sh <name> to start a new formula.
-# A real formula usually adds `url` and `sha256` pointing at a source tarball
-# instead of generating the script inline.
+# The source lives in packages/hello-philwo and is published as a tarball on a
+# GitHub release by bin/release.sh, which also fills in the url, version, and
+# sha256 below. To start a new package, run bin/new-formula.sh <name>.
 class HelloPhilwo < Formula
   desc "Example package for philwo's Homebrew tap"
   homepage "https://github.com/philwo/homebrew-tap"
+  url "https://github.com/philwo/homebrew-tap/releases/download/hello-philwo-1.0.0/hello-philwo-1.0.0.tar.gz"
   version "1.0.0"
+  sha256 "257a4d725a65137fdccca9010b2cf840dcb6de3fd87d15074657186efaf9614a"
   license "MIT"
 
   def install
-    (bin/"hello-philwo").write <<~EOS
-      #!/bin/bash
-      echo "Hello from philwo's Homebrew tap! (#{name} #{version})"
-    EOS
-    chmod 0755, bin/"hello-philwo"
+    bin.install "hello-philwo"
   end
 
   test do
