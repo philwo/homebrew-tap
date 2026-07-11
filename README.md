@@ -18,11 +18,17 @@ bin/release.sh           publish a package's source and update its formula
 dist/                    local staging for release tarballs (gitignored)
 ```
 
+## Formulae
+
+- `git-shani` — Git with a hardware-accelerated SHA-1 fast path, built from the
+  [`philwo/git`](https://github.com/philwo/git) fork. Conflicts with `git`.
+- `hello-philwo` — example package; see below.
+
 ## Use the tap on a machine
 
 ```
 brew tap philwo/tap
-brew install philwo/tap/hello-philwo
+brew install philwo/tap/git-shani
 ```
 
 ## Add or update a package
@@ -56,3 +62,6 @@ Then `brew update && brew install philwo/tap/<name>`.
 
 - Formulas build from a source tarball (`url` + `sha256`). For prebuilt installs
   you could add bottles later, hosted on a GitHub release.
+- Not every formula uses the `packages/` + `bin/release.sh` workflow. A formula
+  can point straight at an external upstream release instead — `git-shani` builds
+  from a tagged tarball of the `philwo/git` fork and has no `packages/` dir.
